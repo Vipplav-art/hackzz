@@ -1,0 +1,451 @@
+/* ==========================================================================
+   fundTogether Neo-Brutalist Stylesheet
+   ========================================================================== */
+
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #faf8f3;
+  color: #111;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+}
+
+/* ===============================
+   NAVBAR
+   ===============================*/
+.navbar {
+  margin: 20px;
+  border: 4px solid #111;
+  background: #fff;
+  box-shadow: 10px 10px 0 #111;
+  transition: transform 0.25s, background-color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #111 !important;
+  text-decoration: none;
+}
+
+/* ===============================
+   BRUTAL BUTTONS
+   ===============================*/
+.brutal-btn {
+  border: 3px solid #111;
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+  border-radius: 0;
+  padding: 0.7rem 1.3rem;
+  transition: transform 0.18s, box-shadow 0.18s, background-color 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brutal-btn:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 5px 5px 0 #111;
+  background: #ffdf5d;
+  color: #111;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.hero-btn {
+  border: 4px solid #111;
+  background: #111;
+  color: #fff;
+  padding: 1rem 2.3rem;
+  border-radius: 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  transition: transform 0.18s, box-shadow 0.18s, background-color 0.18s, color 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-btn:hover {
+  transform: translate(-7px, -7px);
+  background: #ff4747;
+  border-color: #111;
+  box-shadow: 8px 8px 0 #111;
+  color: #fff;
+}
+
+.hero-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ===============================
+   HERO
+   ===============================*/
+.hero {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -4px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* ===============================
+   CARDS & PROGRESS
+   ===============================*/
+.campaign-card {
+  border: 4px solid #111;
+  background: #fff;
+  box-shadow: 8px 8px 0 #111;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 0;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-card:hover {
+  transform: translate(-6px, -6px);
+  box-shadow: 14px 14px 0 #111;
+}
+
+.campaign-card-img-wrapper {
+  border-bottom: 4px solid #111;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  background: #eee;
+}
+
+.campaign-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.campaign-card:hover .campaign-card-img {
+  transform: scale(1.05);
+}
+
+.campaign-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  border: 2px solid #111;
+  background: #ffdf5d;
+  color: #111;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.brutal-progress-container {
+  margin: 1.5rem 0;
+}
+
+.brutal-progress {
+  border: 3px solid #111;
+  background: #fff;
+  border-radius: 0;
+  height: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.brutal-progress-bar {
+  background: #00d084;
+  height: 100%;
+  border-right: 3px solid #111;
+  transition: width 0.6s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+/* ===============================
+   DETAILS VIEW
+   ===============================*/
+.details-container {
+  border: 4px solid #111;
+  background: #fff;
+  box-shadow: 12px 12px 0 #111;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.details-image {
+  border: 4px solid #111;
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  box-shadow: 8px 8px 0 #111;
+}
+
+.section-box {
+  border: 3px solid #111;
+  background: #fff;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.section-box-header {
+  border-bottom: 3px solid #111;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+/* ===============================
+   DROPDOWNS & MODALS
+   ===============================*/
+.hover-dropdown:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0;
+}
+
+.brutal-dropdown {
+  border: 3px solid #111;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #111;
+  min-width: 230px;
+  background: #fff;
+}
+
+.dropdown-item {
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  color: #111;
+}
+
+.dropdown-item:hover {
+  background: #111;
+  color: white;
+}
+
+.brutal-modal {
+  border-radius: 0;
+  border: 4px solid #111;
+  box-shadow: 10px 10px 0 #111;
+  background: #fff;
+}
+
+.modal-header {
+  border-bottom: 3px solid #111;
+  border-radius: 0;
+}
+
+.modal-footer {
+  border-top: 3px solid #111;
+  border-radius: 0;
+}
+
+.form-control, .form-select {
+  border: 3px solid #111;
+  border-radius: 0;
+  padding: 0.75rem;
+  font-weight: 500;
+  background: #fff;
+  color: #111;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: none;
+  border-color: #111;
+  background: #fff;
+}
+
+/* ===============================
+   THEME (DARK MODE OVERRIDES)
+   ===============================*/
+[data-bs-theme="dark"] body {
+  background: #0c0c0c;
+  color: #fff;
+}
+
+[data-bs-theme="dark"] .navbar {
+  background: #151515;
+  border-color: #fff;
+  box-shadow: 10px 10px 0 #fff;
+}
+
+[data-bs-theme="dark"] .logo {
+  color: #fff !important;
+}
+
+[data-bs-theme="dark"] .brutal-btn {
+  background: #151515;
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .brutal-btn:hover {
+  background: #00d084;
+  color: #111;
+  box-shadow: 5px 5px 0 #fff;
+}
+
+[data-bs-theme="dark"] .brutal-btn:active {
+  box-shadow: none;
+}
+
+[data-bs-theme="dark"] .hero-btn {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .hero-btn:hover {
+  background: #00d084;
+  color: #111;
+  box-shadow: 8px 8px 0 #fff;
+}
+
+[data-bs-theme="dark"] .hero-btn:active {
+  box-shadow: none;
+}
+
+[data-bs-theme="dark"] .campaign-card {
+  border-color: #fff;
+  background: #151515;
+  box-shadow: 8px 8px 0 #fff;
+}
+
+[data-bs-theme="dark"] .campaign-card:hover {
+  box-shadow: 14px 14px 0 #fff;
+}
+
+[data-bs-theme="dark"] .campaign-card-img-wrapper {
+  border-bottom-color: #fff;
+}
+
+[data-bs-theme="dark"] .campaign-badge {
+  border-color: #fff;
+  background: #00d084;
+  color: #111;
+}
+
+[data-bs-theme="dark"] .brutal-progress {
+  border-color: #fff;
+  background: #222;
+}
+
+[data-bs-theme="dark"] .brutal-progress-bar {
+  border-right-color: #fff;
+}
+
+[data-bs-theme="dark"] .details-container {
+  border-color: #fff;
+  background: #151515;
+  box-shadow: 12px 12px 0 #fff;
+}
+
+[data-bs-theme="dark"] .details-image {
+  border-color: #fff;
+  box-shadow: 8px 8px 0 #fff;
+}
+
+[data-bs-theme="dark"] .section-box {
+  border-color: #fff;
+  background: #1c1c1c;
+  box-shadow: 6px 6px 0 #fff;
+}
+
+[data-bs-theme="dark"] .section-box-header {
+  border-bottom-color: #fff;
+}
+
+[data-bs-theme="dark"] .dropdown-menu {
+  background: #111;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+  color: #fff;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+  background: #fff;
+  color: #111;
+}
+
+[data-bs-theme="dark"] .modal-content {
+  background: #111;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 10px 10px 0 #fff;
+}
+
+[data-bs-theme="dark"] .modal-header {
+  border-bottom-color: #fff;
+}
+
+[data-bs-theme="dark"] .modal-footer {
+  border-top-color: #fff;
+}
+
+[data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select {
+  background: #1c1c1c;
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .form-control:focus, [data-bs-theme="dark"] .form-select:focus {
+  background: #1c1c1c;
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+  color: #aaa;
+}
+
+/* ===============================
+   RESPONSIVE & OTHER OVERRIDES
+   ===============================*/
+@media (max-width: 991px) {
+  .navbar {
+    margin: 10px;
+  }
+  .hero {
+    text-align: center;
+    min-height: 50vh;
+    padding-inline: 20px;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    letter-spacing: -2px;
+  }
+  .details-image {
+    height: 300px;
+  }
+}
