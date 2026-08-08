@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const bcrypt = require("bcryptjs");
-const path = require("path");
+// const path = require("path");
 
 // Models for seeding
 const User = require("./models/User");
@@ -38,15 +38,28 @@ app.use("/api/auth", require("./routes/auth"));
 app.use("/api/campaigns", require("./routes/campaigns"));
 
 // Serve static built React files
-const clientBuildPath = path.join(__dirname, "../client/dist");
-app.use(express.static(clientBuildPath));
+// const clientBuildPath = path.join(__dirname, "../client/dist");
+// app.use(express.static(clientBuildPath));
 
 // Fallback to React index.html for client-side routing
-app.get("*", (req, res) => {
-  if (req.path.startsWith("/api")) {
-    return res.status(404).json({ message: "API route not found" });
-  }
-  res.sendFile(path.join(clientBuildPath, "index.html"));
+// app.get("*", (req, res) => {
+//   if (req.path.startsWith("/api")) {
+//     return res.status(404).json({ message: "API route not found" });
+//   }
+//   res.sendFile(path.join(clientBuildPath, "index.html"));
+// });
+
+app.get("/", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "FundTogether API running"
+  });
+});
+
+app.use("*", (req, res) => {
+  res.status(404).json({
+    message: "API route not found"
+  });
 });
 
 // Automatic Seeding Logic
